@@ -1,0 +1,92 @@
+﻿<Window x:Class="NetworkAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Анализатор сетевых подключений" 
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Сетевые интерфейсы" FontSize="16" FontWeight="Bold" Grid.Row="0" Margin="0,0,0,5"/>
+
+        <!-- Список интерфейсов и детальная информация -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Список интерфейсов -->
+            <ListBox x:Name="InterfacesListBox" 
+                     DisplayMemberPath="DisplayName" 
+                     SelectionChanged="InterfacesListBox_SelectionChanged"
+                     Grid.Column="0"/>
+
+            <!-- Разделитель -->
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Width="5"/>
+
+            <!-- Детальная информация о выбранном интерфейсе -->
+            <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Grid.Column="2">
+                <StackPanel>
+                    <TextBlock Text="Информация об интерфейсе" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="InterfaceDetails" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Разделитель -->
+        <Rectangle Grid.Row="2" Height="1" Fill="LightGray" Margin="0,10"/>
+
+        <!-- Работа с URL -->
+        <TextBlock Text="Анализ URL" FontSize="16" FontWeight="Bold" Grid.Row="3" Margin="0,10,0,5"/>
+        <Grid Grid.Row="4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Поле ввода URL -->
+            <TextBox x:Name="UrlTextBox" Grid.Row="0" Grid.Column="0" Margin="0,0,5,5" Padding="5"/>
+
+            <!-- Кнопки действий -->
+            <Button x:Name="ParseButton" Content="Разобрать" Grid.Row="0" Grid.Column="1" Margin="5,0,5,5" Padding="10,5" Click="ParseButton_Click"/>
+            <Button x:Name="PingButton" Content="Ping" Grid.Row="0" Grid.Column="2" Margin="5,0,5,5" Padding="10,5" Click="PingButton_Click"/>
+            <Button x:Name="DnsButton" Content="DNS" Grid.Row="0" Grid.Column="3" Margin="5,0,0,5" Padding="10,5" Click="DnsButton_Click"/>
+
+            <!-- Область результатов анализа URL -->
+            <GroupBox Header="Компоненты URL" Grid.Row="1" Grid.ColumnSpan="4" Margin="0,5">
+                <StackPanel x:Name="UrlComponentsPanel" Margin="5"/>
+            </GroupBox>
+
+            <!-- История проверенных URL -->
+            <GroupBox Header="История URL" Grid.Row="2" Grid.ColumnSpan="4" Margin="0,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <ListBox x:Name="HistoryListBox" Grid.Row="0" 
+                             SelectionMode="Single"
+                             MouseDoubleClick="HistoryListBox_MouseDoubleClick"/>
+                    <Button Content="Очистить историю" Grid.Row="1" Margin="0,5" HorizontalAlignment="Right" Padding="10,2" Click="ClearHistory_Click"/>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
